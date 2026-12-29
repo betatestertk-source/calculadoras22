@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de préstamos: cuota mensual</title><meta name="description" content="Estima la cuota mensual, los intereses y el coste total de un préstamo a tipo fijo."><link rel="canonical" href="https://TU-DOMINIO.vercel.app/calculadora-prestamos.html"><meta property="og:type" content="website"><meta property="og:title" content="Calculadora de préstamos: cuota mensual"><meta property="og:description" content="Estima la cuota mensual, los intereses y el coste total de un préstamo a tipo fijo."><meta property="og:url" content="https://TU-DOMINIO.vercel.app/calculadora-prestamos.html"><meta name="theme-color" content="#000000"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧮%3C/text%3E%3C/svg%3E"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de préstamos: cuota mensual", "description": "Estima la cuota mensual, los intereses y el coste total de un préstamo a tipo fijo.", "url": "https://TU-DOMINIO.vercel.app/calculadora-prestamos.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "es"}</script><script defer src="/_vercel/insights/script.js"></script><style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#f2f2f2;font-family:system-ui,sans-serif;min-height:130vh;display:flex;flex-direction:column;align-items:center;padding:56px 20px 32px}
+main{width:100%;max-width:380px;flex:1}
+h1{font-size:1.8rem;text-align:center;margin-bottom:28px;color:#c77dff}
+label{display:block;margin:14px 0 6px;color:#bbb}
+input,select,button{width:100%;font:inherit;font-size:1.1rem;padding:13px;border-radius:10px;border:1px solid #333;background:#000;color:#fff}
+button{background:#c77dff;color:#000;border:0;font-weight:700;margin-top:20px;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+output{display:block;text-align:center;font-size:1.6rem;margin-top:26px;white-space:pre-line;min-height:2em}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.k button{margin:0;background:#000;color:#fff;border:1px solid #333;padding:18px 0}
+.k button.o{color:#c77dff;border-color:#c77dff}
+footer{max-width:380px;text-align:center;color:#999;line-height:1.6;border-top:1px solid #222;padding-top:20px;margin-top:80px}
+h2{font-size:1rem;color:#bbb;margin-top:32px}ul{list-style:none;padding:0}li{border-bottom:1px solid #222;padding:10px 0;white-space:pre-line}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:28px}nav a{color:#bbb}section{margin-top:36px;line-height:1.6;color:#bbb}section h2{margin:18px 0 6px;color:#fff}
+</style></head><body><nav aria-label="Calculadoras"><a href="index.html">Inicio</a><a href="calculadora-basica.html">Básica</a><a href="calculadora-imc.html">IMC</a><a href="calculadora-porcentajes.html">Porcentajes</a><a href="calculadora-propinas.html">Propinas</a><a href="calculadora-prestamos.html">Préstamos</a><a href="calculadora-edad.html">Edad</a></nav><main><h1>Calculadora de préstamos</h1>
+<label for="c">Cantidad (€)</label><input id="c" type="number" step="any" min="0"><label for="i">Interés anual (%)</label><input id="i" type="number" step="any" min="0"><label for="a">Plazo (años)</label><input id="a" type="number" step="any" min="0"><button onclick="run()">Calcular y guardar</button><output id="r" aria-live="polite"></output>
+<h2>Historial</h2><ul id="h"></ul>
+<section><h2>Cómo se calcula</h2><p>Se usa el sistema de amortización francés, de cuotas mensuales iguales, con el interés anual dividido entre 12.</p><h2>¿El resultado es la TAE?</h2><p>No. Introduce el TIN; la TAE incluye además comisiones y otros gastos.</p></section></main><footer>Sirve para estimar la cuota mensual de un préstamo a tipo fijo y cuánto pagarás en intereses. No incluye comisiones ni seguros.</footer>
+<script>
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value), f=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2}), out=t=>$("r").textContent=t;
+function calc(){const c=v("c"),i=v("i")/1200,n=Math.round(v("a")*12);if(!(c>0&&i>=0&&n>0))return out("Revisa los datos");const q=i?c*i/(1-Math.pow(1+i,-n)):c/n;out("Cuota: "+f(q)+" €/mes\nTotal: "+f(q*n)+" €\nIntereses: "+f(q*n-c)+" €")}
+function save(t){const l=document.createElement("li");l.textContent=t;$("h").prepend(l);while($("h").children.length>8)$("h").lastChild.remove()}
+function live(){calc();if($("r").textContent==="Revisa los datos")out("Completa los datos")}
+function run(){calc();const t=$("r").textContent;if(t==="Revisa los datos")return;
+const d=[...document.querySelectorAll("main input,main select")].map(e=>e.labels[0].textContent+": "+(e.tagName=="SELECT"?e.selectedOptions[0].text:e.value));save(d.join(", ")+"\n"+t)}
+if(typeof calc==="function"){document.querySelector("main").addEventListener("input",live);live()}
+</script></body></html>
